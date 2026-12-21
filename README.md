@@ -1,20 +1,20 @@
 # Canon LBP-810 driver for Windows 10 / 11 (64-bit, x64) — Canon CAPT
 
-[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.59-r4) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
+[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.60) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
 
 Independent Windows x64 print bridge for the legacy Canon LASER SHOT LBP-810 USB laser printer. Нативный драйвер печати Canon LBP-810 для Windows 10 и Windows 11 x64, без виртуальной машины.
 
-> **Technical preview v0.0.59-r4:** Native printing is verified on Windows 10 Pro 22H2 x64. The standalone installer, clean Windows 10/11 installation, update and uninstall are not yet fully validated. The executable is unsigned. Do not treat this as a stable production release.
+> **Technical preview v0.0.60:** Native printing was verified on Windows 10 Pro 22H2 x64 with the same native components. The missing legacy task error (issue #1, 0x80070002) is fixed; the new installer has not yet been tested on a clean OS. The standalone installer, clean Windows 10/11 installation, update and uninstall are not yet fully validated. The executable is unsigned. Do not treat this as a stable production release.
 >
-> **Предварительная версия v0.0.59-r4:** Нативная печать подтверждена на Windows 10 Pro 22H2 x64. Чистая установка, обновление и удаление через EXE ещё не прошли полную приёмку, Windows 11 не проверена. Установщик не подписан. Не используйте как стабильный релиз.
+> **Предварительная версия v0.0.60:** Нативная печать подтверждена на Windows 10 Pro 22H2 x64 с теми же нативными компонентами. Ошибка отсутствующего задания планировщика (#1, 0x80070002) исправлена; чистая установка нового EXE ещё не проводилась. Чистая установка, обновление и удаление через EXE ещё не прошли полную приёмку, Windows 11 не проверена. Установщик не подписан. Не используйте как стабильный релиз.
 
 ## English
 
 ### Download Canon LBP-810 Windows x64 driver
 
-**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.59-r4/CanonCAPTDriver-Setup-x64.exe)** — 518,656 bytes (~507 KiB).
+**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.60/CanonCAPTDriver-Setup-x64.exe)** — 518,656 bytes (~507 KiB).
 
-[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.59-r4) · [SHA-256](SHA256SUMS.txt)
+[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.60) · [SHA-256](SHA256SUMS.txt)
 
 This is an unofficial, independently developed alternative for a legacy Canon printer. It is not a Canon product or an official Canon driver. The download contains a Windows installer, not a Linux/CUPS driver, and not a conventional vendor INF driver.
 
@@ -98,9 +98,9 @@ Binary distribution only; application source code is not published in this repos
 
 ### Скачать драйвер Canon LBP-810 для Windows 10 / 11 x64 (64 бит)
 
-**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.59-r4/CanonCAPTDriver-Setup-x64.exe)** — 518 656 байт (~507 КиБ).
+**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.60/CanonCAPTDriver-Setup-x64.exe)** — 518 656 байт (~507 КиБ).
 
-[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.59-r4) · [SHA-256](SHA256SUMS.txt)
+[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.60) · [SHA-256](SHA256SUMS.txt)
 
 Неофициальный независимый драйвер-мост для старого лазерного USB-принтера Canon LASER SHOT LBP-810. Печать из обычных приложений Windows без виртуальной машины, Node.js и ручного преобразования документов. Это не официальный драйвер Canon и не обычный INF-пакет производителя.
 
