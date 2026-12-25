@@ -1,20 +1,20 @@
 # Canon LBP-810 driver for Windows 10 / 11 (64-bit, x64) — Canon CAPT
 
-[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.61) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
+[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
 
 Independent Windows x64 print bridge for the legacy Canon LASER SHOT LBP-810 USB laser printer. Нативный драйвер печати Canon LBP-810 для Windows 10 и Windows 11 x64, без виртуальной машины.
 
-> **Technical preview v0.0.61:** Fixes the directed IPP queue creation and partial-install rollback regression reported in issues #1 and #2. Native components are unchanged. Automated regression checks passed, but clean installation, update, uninstall and recovery have not been verified end-to-end. Installer unsigned; not a stable production release.
+> **Technical preview v0.0.62:** Fixes missing provider return values, Winspool buffer sizing and printer deletion access. Clean installation, uninstall, managed update from 0.0.61 and recovery from failed 0.0.60 passed in a fresh Windows 10 22H2 x64 VirtualBox guest (modified SanLex image). Native binaries unchanged; physical printing with this installer, official Windows baseline and Windows 11 not verified. Installer unsigned.
 >
-> **Предварительная версия v0.0.61:** Исправлена обработка результата создания IPP-очереди и отката после сбоя (issue #1 и #2). Нативные компоненты не изменены. Регрессионные тесты пройдены, но чистая установка, обновление, удаление и восстановление ещё не проверены на практике. Установщик не подписан; это не стабильный релиз.
+> **Предварительная версия v0.0.62:** Исправлены пустые ответы IPP-провайдера, размер буфера Winspool и права удаления принтера. На чистой Windows 10 22H2 x64 в VirtualBox (модифицированный образ SanLex) проверены установка, удаление, обновление с 0.0.61 и восстановление после сбоя 0.0.60. Нативные компоненты не изменены. Физическая печать с новым установщиком, официальный образ Windows и Windows 11 ещё не проверены. Установщик не подписан.
 
 ## English
 
 ### Download Canon LBP-810 Windows x64 driver
 
-**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.61/CanonCAPTDriver-Setup-x64.exe)** — 525,312 bytes (~513 KiB).
+**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/CanonCAPTDriver-Setup-x64.exe)** — 532,480 bytes (520 KiB).
 
-[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.61) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.61/Remove-CaptFailedInstall.ps1) (inspect-only by default; see release notes)
+[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/Remove-CaptFailedInstall.ps1) (inspect-only by default; see release notes)
 
 This is an unofficial, independently developed alternative for a legacy Canon printer. It is not a Canon product or an official Canon driver. The download contains a Windows installer, not a Linux/CUPS driver, and not a conventional vendor INF driver.
 
@@ -33,7 +33,7 @@ The underlying [libcapt](https://github.com/darkvision77/libcapt) protocol libra
 | Platform | Status |
 | --- | --- |
 | Windows 10 Pro 22H2 x64 (build 19045) | Native service and physical printing tested on an existing Windows installation |
-| Clean Windows 10 x64 installation | Standalone setup validation pending |
+| Clean Windows 10 x64 installation | 0.0.62 clean setup, uninstall, managed update and failed-install recovery passed in modified Win10 22H2 x64 VirtualBox guest; official Windows baseline not tested |
 | Windows 11 x64 | Intended target, not yet validated |
 | Windows on ARM, x86, macOS, Linux | Not supported by this installer |
 
@@ -44,7 +44,7 @@ Verified on the LBP-810: A4 monochrome printing at 600 dpi, a two-page document 
 - Full Windows 10/11 x64 with the Windows Print Spooler, Microsoft IPP Class Driver and directed IPP discovery provider available; the installer uses the Windows .NET Framework.
 - Canon LBP-810 connected directly via USB with Windows USB Printing Support (usbprint). Do not pass the printer through to a running virtual machine.
 - Administrator rights for installation and maintenance. No separate Node.js, PowerShell, virtual machine or external Visual C++ runtime installation is required.
-- A clean CAPT installation: this preview will refuse to overwrite an older unmanaged experimental installation.
+- Unverified or experimental legacy installations are not overwritten. A positively identified incomplete offline CAPT installation can be recovered after confirmation, provided there are no pending jobs or uncertain evidence.
 
 Stripped-down Windows builds may lack essential print components; the installer does not bundle or replace Microsoft system DLLs. Use a complete, supported Windows installation. If security policy blocks the unsigned installer, do not disable security protections; wait for a signed build.
 
@@ -56,7 +56,7 @@ Stripped-down Windows builds may lack essential print components; the installer 
 4. Open **Settings → Printers & scanners**. Find **Canon LBP-810** and select it from the normal Print dialog in an application.
 5. Print a one-page A4 test document first. If paper runs out, load paper and allow the active job to resume. Do not repeatedly resubmit an uncertain job.
 
-The installer is a technical preview: if setup fails, record the exact stage and error from its dialog. It retains a protected setup log under ProgramData. Do not repeatedly run setup over partially installed components.
+The installer is a technical preview: if setup fails, record the exact stage and error from its dialog. It retains a protected setup log under ProgramData. Do not repeatedly run setup over unknown partial installations. For the verified failed 0.0.60 offline state, 0.0.62 offers guarded recovery and then installs the new version; it preserves logs and archives old code/data. If recovery refuses, use the separate script in inspect-only mode and report the result.
 
 ### Update or uninstall
 
@@ -67,7 +67,7 @@ For an installation created successfully by this managed setup revision:
 3. In the maintenance dialog, select **Yes** for update/repair, **No** for uninstall, or **Cancel** to exit. Confirm the operation. The EXE also accepts `--update` or `--uninstall`.
 4. On removal, the program is designed to remove only the Canon CAPT queue and its service, leaving the shared Windows IPP class driver installed. Protected archives of code and terminal job journals are retained. Updates retain a backup of the previous code and attempt rollback on a verified safe failure.
 
-The maintenance paths are implemented and passed file-based validation tests but have not yet been tested end-to-end on a clean system. They refuse pending or uncertain jobs and unmanaged installations. There is not yet an entry in Windows Installed apps. Keep the installer for maintenance. If a maintenance operation fails, preserve its diagnostic report and do not delete files or shared Windows components manually.
+Managed update from 0.0.61 and uninstall passed end-to-end in the tested Win10 VirtualBox guest. They refuse pending or uncertain jobs and unmanaged installations. There is not yet an entry in Windows Installed apps. Keep the installer for maintenance. If a maintenance operation fails, preserve its diagnostic report and do not delete files or shared Windows components manually.
 
 ### How it works
 
@@ -98,9 +98,9 @@ Binary distribution only; application source code is not published in this repos
 
 ### Скачать драйвер Canon LBP-810 для Windows 10 / 11 x64 (64 бит)
 
-**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.61/CanonCAPTDriver-Setup-x64.exe)** — 525 312 байт (~513 КиБ).
+**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/CanonCAPTDriver-Setup-x64.exe)** — 532 480 байт (520 КиБ).
 
-[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.61) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.61/Remove-CaptFailedInstall.ps1) (по умолчанию только диагностика; инструкция на странице релиза)
+[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/Remove-CaptFailedInstall.ps1) (по умолчанию только диагностика; инструкция на странице релиза)
 
 Неофициальный независимый драйвер-мост для старого лазерного USB-принтера Canon LASER SHOT LBP-810. Печать из обычных приложений Windows без виртуальной машины, Node.js и ручного преобразования документов. Это не официальный драйвер Canon и не обычный INF-пакет производителя.
 
@@ -119,18 +119,18 @@ Binary distribution only; application source code is not published in this repos
 | Система | Состояние |
 | --- | --- |
 | Windows 10 Pro 22H2 x64 (19045) | Нативная служба и физическая печать проверены на существующей системе |
-| Чистая Windows 10 x64 | Приёмка самостоятельной установки ещё не завершена |
+| Чистая Windows 10 x64 | 0.0.62: установка, удаление, обновление и восстановление прошли в VirtualBox на модифицированном Win10 22H2 x64; официальный образ не проверен |
 | Windows 11 x64 | Целевая система, ещё не испытана |
 | Windows ARM, x86, macOS, Linux | Не поддерживаются этим установщиком |
 
-Подтверждены монохромная печать A4 при 600 dpi, печать двухстраничного и следом одностраничного документов, автоматическое продолжение после загрузки бумаги, автоматический перезапуск службы после сбоя в простое без повторения завершённых заданий. Нативные файлы прошли 78 автоматических регрессионных тестов; офлайн-тест обработал 101 + 1 страницу. Все аппаратные сбои и чистая установка ещё не проверены.
+Подтверждены монохромная печать A4 при 600 dpi, печать двухстраничного и следом одностраничного документов, автоматическое продолжение после загрузки бумаги, автоматический перезапуск службы после сбоя в простое без повторения завершённых заданий. Нативные файлы прошли 78 автоматических регрессионных тестов; офлайн-тест обработал 101 + 1 страницу. Не все аппаратные сценарии проверены; физическая печать именно после установки 0.0.62 ещё не испытана.
 
 ### Системные требования
 
 - Полноценная Windows 10/11 x64 со штатной службой печати, Microsoft IPP Class Driver и системным провайдером направленного IPP-обнаружения; установщик использует штатный .NET Framework.
 - Canon LBP-810, подключённый по USB через Windows USB Printing Support (usbprint). Принтер не должен быть захвачен запущенной виртуальной машиной.
 - Права администратора для установки и обслуживания. Отдельно ставить Node.js, PowerShell, виртуальную машину или Visual C++ Runtime не требуется.
-- Отсутствие старой неуправляемой экспериментальной установки CAPT: эта версия не будет её перезаписывать.
+- Неизвестные и экспериментальные старые установки CAPT не перезаписываются. Распознанная незавершённая установка в offline-режиме может быть восстановлена после подтверждения, если нет незавершённых заданий или неопределённого состояния.
 
 Урезанные сборки Windows могут не содержать необходимые компоненты печати. Установщик не заменяет системные DLL Microsoft. Используйте полноценную поддерживаемую Windows. Если политика безопасности блокирует неподписанный установщик, не отключайте защиту; дождитесь подписанного выпуска.
 
@@ -142,7 +142,7 @@ Binary distribution only; application source code is not published in this repos
 4. Откройте **Параметры → Принтеры и сканеры**. В списке должен появиться **Canon LBP-810**. Выберите его в стандартном диалоге печати.
 5. Для начала распечатайте одну страницу A4. При отсутствии бумаги загрузите её и дождитесь продолжения текущего задания. Не отправляйте повторно документ с неизвестным результатом печати.
 
-Если установка завершится ошибкой, сохраните точный этап, сообщение и путь к защищённому журналу, показанные в диалоге. Не запускайте установку повторно поверх неизвестного частично установленного состояния.
+Если установка завершится ошибкой, сохраните точный этап, сообщение и путь к защищённому журналу, показанные в диалоге. Не запускайте установку повторно поверх неизвестного частично установленного состояния. При распознанном сбое 0.0.60 в offline-режиме установщик предлагает безопасную очистку с архивированием старых файлов и журналов, затем устанавливает новую версию. При отказе запустите отдельный скрипт в режиме диагностики и сообщите результат.
 
 ### Обновление и удаление
 
@@ -153,7 +153,7 @@ Binary distribution only; application source code is not published in this repos
 3. В диалоге обслуживания **Yes (Да)** — обновление или восстановление установки, **No (Нет)** — удаление, **Cancel (Отмена)** — выход. Подтвердите выбранное действие. Также поддерживаются аргументы `--update` и `--uninstall`.
 4. При удалении предусмотрено удаление только очереди CAPT и соответствующей службы. Общий драйвер Microsoft IPP сохраняется. Код и журналы завершённых заданий остаются в защищённых архивах. При обновлении сохраняется предыдущая версия для безопасного отката.
 
-Обслуживание реализовано и проверено файловыми тестами, но реальные обновление и удаление ещё не испытаны на чистой Windows. Неопределённые или незавершённые задания блокируют обслуживание. Записи в списке установленных приложений пока нет — сохраните установщик. При ошибке не удаляйте системные компоненты и файлы вручную.
+Обновление с 0.0.61 и удаление успешно прошли в тестовой ВМ Windows 10. Неопределённые или незавершённые задания блокируют обслуживание. Записи в списке установленных приложений пока нет — сохраните установщик. При ошибке не удаляйте системные компоненты и файлы вручную.
 
 ### Принцип работы
 
