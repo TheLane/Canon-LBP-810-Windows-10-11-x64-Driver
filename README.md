@@ -1,20 +1,20 @@
 # Canon LBP-810 driver for Windows 10 / 11 (64-bit, x64) — Canon CAPT
 
-[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
+[English](#english) · [Русский](#русский) · [Downloads / Скачать](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.63) · [Report a problem / Сообщить о проблеме](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/issues)
 
 Independent Windows x64 print bridge for the legacy Canon LASER SHOT LBP-810 USB laser printer. Нативный драйвер печати Canon LBP-810 для Windows 10 и Windows 11 x64, без виртуальной машины.
 
-> **Technical preview v0.0.62:** Fixes missing provider return values, Winspool buffer sizing and printer deletion access. Clean installation, uninstall, managed update from 0.0.61 and recovery from failed 0.0.60 passed in a fresh Windows 10 22H2 x64 VirtualBox guest (modified SanLex image). Native binaries unchanged; physical printing with this installer, official Windows baseline and Windows 11 not verified. Installer unsigned.
+> **Technical preview v0.0.63:** Fixes direct photo printing rejection caused by valid PWG viewing orientation metadata and adds precise privacy-safe rejection diagnostics. Reproduced in Paint in a Windows 10 22H2 VirtualBox guest. Clean installation and an actual landscape image print confirmed on a physical LBP-810 via USB (Windows 10 Pro 22H2 x64, 19045.6456). All 78 regression tests passed. Windows Photos, Windows 11 and complete 0.0.63 update/uninstall scenarios are not yet verified. Installer unsigned.
 >
-> **Предварительная версия v0.0.62:** Исправлены пустые ответы IPP-провайдера, размер буфера Winspool и права удаления принтера. На чистой Windows 10 22H2 x64 в VirtualBox (модифицированный образ SanLex) проверены установка, удаление, обновление с 0.0.61 и восстановление после сбоя 0.0.60. Нативные компоненты не изменены. Физическая печать с новым установщиком, официальный образ Windows и Windows 11 ещё не проверены. Установщик не подписан.
+> **Предварительная версия v0.0.63:** Исправлен отказ прямой печати фотографий из-за корректной ориентации PWG-растра, добавлена подробная диагностика отказов без содержимого документов. Ошибка воспроизведена в Paint в VirtualBox. На реальной Windows 10 Pro 22H2 x64 (19045.6456) подтверждены чистая установка и физическая USB-печать изображения в альбомной ориентации на Canon LBP-810. Все 78 регрессионных тестов прошли. Приложение «Фотографии», Windows 11 и полный цикл обновления/удаления 0.0.63 пока не проверены. Установщик не подписан.
 
 ## English
 
 ### Download Canon LBP-810 Windows x64 driver
 
-**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/CanonCAPTDriver-Setup-x64.exe)** — 532,480 bytes (520 KiB).
+**[Download CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.63/CanonCAPTDriver-Setup-x64.exe)** — 537,088 bytes (524.5 KiB).
 
-[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/Remove-CaptFailedInstall.ps1) (inspect-only by default; see release notes)
+[Release notes and checksum](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.63) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.63/Remove-CaptFailedInstall.ps1) (inspect-only by default; see release notes)
 
 This is an unofficial, independently developed alternative for a legacy Canon printer. It is not a Canon product or an official Canon driver. The download contains a Windows installer, not a Linux/CUPS driver, and not a conventional vendor INF driver.
 
@@ -32,12 +32,12 @@ The underlying [libcapt](https://github.com/darkvision77/libcapt) protocol libra
 
 | Platform | Status |
 | --- | --- |
-| Windows 10 Pro 22H2 x64 (build 19045) | Native service and physical printing tested on an existing Windows installation |
+| Windows 10 Pro 22H2 x64 (build 19045.6456) | 0.0.63 clean installation after archiving the legacy pilot; actual landscape image printed and visually checked |
 | Clean Windows 10 x64 installation | 0.0.62 clean setup, uninstall, managed update and failed-install recovery passed in modified Win10 22H2 x64 VirtualBox guest; official Windows baseline not tested |
 | Windows 11 x64 | Intended target, not yet validated |
 | Windows on ARM, x86, macOS, Linux | Not supported by this installer |
 
-Verified on the LBP-810: A4 monochrome printing at 600 dpi, a two-page document followed by a separate one-page document in FIFO order, automatic paper-out recovery after paper is loaded, and automatic service restart after an idle crash without repeating completed jobs. The native binaries passed 78 automated regression tests; an offline integration test processed 101 + 1 pages. This is not a claim of unlimited hardware throughput or all possible failure scenarios being tested.
+Verified on the LBP-810: A4 monochrome printing at 600 dpi, a two-page document followed by a separate one-page document in FIFO order, automatic paper-out recovery after paper is loaded, and automatic service restart after an idle crash without repeating completed jobs. The native binaries passed 78 automated regression tests; an offline integration test processed 101 + 1 pages. The 0.0.63 installer and physical landscape image print were verified on real Windows 10 x64 hardware. This is not a claim of unlimited hardware throughput or all possible failure scenarios being tested.
 
 ### Requirements
 
@@ -98,9 +98,9 @@ Binary distribution only; application source code is not published in this repos
 
 ### Скачать драйвер Canon LBP-810 для Windows 10 / 11 x64 (64 бит)
 
-**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/CanonCAPTDriver-Setup-x64.exe)** — 532 480 байт (520 КиБ).
+**[Скачать CanonCAPTDriver-Setup-x64.exe](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.63/CanonCAPTDriver-Setup-x64.exe)** — 537 088 байт (524,5 КиБ).
 
-[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.62) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.62/Remove-CaptFailedInstall.ps1) (по умолчанию только диагностика; инструкция на странице релиза)
+[Страница версии и контрольная сумма](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/tag/v0.0.63) · [SHA-256](SHA256SUMS.txt) | [Remove-CaptFailedInstall.ps1](https://github.com/TheLane/Canon-LBP-810-Windows-10-11-x64-Driver/releases/download/v0.0.63/Remove-CaptFailedInstall.ps1) (по умолчанию только диагностика; инструкция на странице релиза)
 
 Неофициальный независимый драйвер-мост для старого лазерного USB-принтера Canon LASER SHOT LBP-810. Печать из обычных приложений Windows без виртуальной машины, Node.js и ручного преобразования документов. Это не официальный драйвер Canon и не обычный INF-пакет производителя.
 
@@ -118,12 +118,12 @@ Binary distribution only; application source code is not published in this repos
 
 | Система | Состояние |
 | --- | --- |
-| Windows 10 Pro 22H2 x64 (19045) | Нативная служба и физическая печать проверены на существующей системе |
+| Windows 10 Pro 22H2 x64 (19045.6456) | Чистая установка 0.0.63 после архивирования пилота; фактическая печать изображения в альбомной ориентации подтверждена |
 | Чистая Windows 10 x64 | 0.0.62: установка, удаление, обновление и восстановление прошли в VirtualBox на модифицированном Win10 22H2 x64; официальный образ не проверен |
 | Windows 11 x64 | Целевая система, ещё не испытана |
 | Windows ARM, x86, macOS, Linux | Не поддерживаются этим установщиком |
 
-Подтверждены монохромная печать A4 при 600 dpi, печать двухстраничного и следом одностраничного документов, автоматическое продолжение после загрузки бумаги, автоматический перезапуск службы после сбоя в простое без повторения завершённых заданий. Нативные файлы прошли 78 автоматических регрессионных тестов; офлайн-тест обработал 101 + 1 страницу. Не все аппаратные сценарии проверены; физическая печать именно после установки 0.0.62 ещё не испытана.
+Подтверждены монохромная печать A4 при 600 dpi, печать двухстраничного и следом одностраничного документов, автоматическое продолжение после загрузки бумаги, автоматический перезапуск службы после сбоя в простое без повторения завершённых заданий. Нативные файлы прошли 78 автоматических регрессионных тестов; офлайн-тест обработал 101 + 1 страницу. Физическая печать после чистой установки 0.0.63 подтверждена; не все аппаратные сценарии проверены.
 
 ### Системные требования
 

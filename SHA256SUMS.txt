@@ -1,2 +1,2 @@
-e8d5430ca139f1582fcdb6ca301d41ee68028a75630a52dddbc29fa3458cd621  CanonCAPTDriver-Setup-x64.exe
+92b479cce933b07df5c4a8a14b6e286d80c0a6aafe279044731599aa1bc78af5  CanonCAPTDriver-Setup-x64.exe
 f456594bc10537458f95889b19cb08fb412c9d322afeec4600f63eddc04173d6  Remove-CaptFailedInstall.ps1
